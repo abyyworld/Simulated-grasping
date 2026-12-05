@@ -53,7 +53,7 @@ Best validation average precision **0.738** at epoch 10, validation accuracy 0.7
 
 Grasp position is learned easily; grasp **angle** is not. Each episode supervises one of twelve angle bins at one pixel, so predicting the angle-marginal success rate is a loss minimum and orientation collapses. Three runs attack that, each identical to the last but for one change.
 
-| training data | angle error, seen | angle error, held-out |
+| training data | angle error, seen (n=19) | angle error, held-out (n=51) |
 |---|---|---|
 | one grasp/scene, no rotation | 55.2° | 44.8° |
 | one grasp/scene + rotation aug | 48.6° | 45.7° |
@@ -61,5 +61,5 @@ Grasp position is learned easily; grasp **angle** is not. Each episode supervise
 
 Random guessing over a half-turn-symmetric grasp scores **45°**.
 
-Executing several grasps at the *same point* at different orientations is the change that works: it makes the labels impossible to explain with a function of the pixel alone. Seen-category angle error falls from 55° (worse than chance) to 35°. It does **not** transfer: held-out shapes stay at chance, so the network learned the orientation rule for the shapes it saw rather than a general one.
+Executing several grasps at the *same point* at different orientations is meant to make the labels impossible to explain with a function of the pixel alone. Seen-category angle error falls from 55° to 35°, but each seen mean rests on only the n grasps in the header, and the drop did not replicate: in the scaling study (docs/scaling.md), networks trained on the same kind of three-grasp data scored 43° to 51° on seen shapes over 59 grasps each. Held-out shapes stay at chance in every run.
 

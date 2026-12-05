@@ -3,7 +3,7 @@
 The reference CNN in this repository loses to a hand-written depth heuristic on
 held-out shapes, and the failure analysis in the README traces that to grasp
 *orientation*: the network learns where to grasp but not which way to turn the
-gripper. The obvious objection is that roughly 15,000 training samples was too
+gripper. The obvious objection is that its 13,482 training samples were too
 few. This study tests that objection by training the same network at six
 dataset sizes, holding everything else fixed.
 
@@ -14,7 +14,7 @@ and also contained a port of the task to NVIDIA Isaac Lab. That port was written
 on a machine with no NVIDIA GPU and **was never executed**, so it is not carried
 over and no number below comes from Isaac. The MuJoCo code and every result file
 were merged into this repository in December 2026, and the old repository was
-archived.
+retired.
 
 ![Grasp success and orientation error against training set size](../media/scaling_curve.png)
 
@@ -25,7 +25,7 @@ archived.
 | simulator | MuJoCo, this repository's environment, unchanged |
 | training data | 6,000 scenes x 3 grasps per scene = 18,000 labelled grasps, seen categories only, contrastive labels (`--angles-per-scene 3`) |
 | curve | 6 nested training subsets: 128 to 4,096 scenes, i.e. 384 to 12,288 labelled grasps; fixed validation split |
-| model and training | the README's network and loop: 12 epochs, 112 px input, batch 32, no ImageNet initialisation, CPU |
+| model and training | the README's network and loop: 12 epochs, 112 px input, batch 32 (the reference model used 16), no ImageNet initialisation, CPU |
 | success evaluation | **1,500 episodes per split** per point, on the held-out evaluation scenes (episode offset 1,000,000) |
 | orientation metric | 40 scenes per category; after the determinacy filter each mean rests on **59 seen and 167 held-out grasps** |
 | control | the depth heuristic, re-run unchanged on the same 1,500 + 1,500 scenes |
@@ -93,7 +93,8 @@ points of training-seed variance**.
    interval excludes zero. Held-out angle error goes from 46.5 to 42.6
    degrees and is never more than 2.4 degrees from chance. Extrapolating the
    fit (an extrapolation, not a measurement), reaching the 35.2 degrees that
-   contrastive labels gave on seen shapes would take about 5 further doublings
+   contrastive labels once gave on seen shapes (19 grasps, not replicated; see
+   the README) would take about 5 further doublings
    at the fastest rate the interval allows and about 10 at the fitted rate:
    roughly 40x to 1,000x the largest dataset here.
 3. **The network becomes less angle-sensitive as data grows.** The bin spread
@@ -111,6 +112,11 @@ points of training-seed variance**.
 * **It does not show that more data cannot help.** The largest point, 12,288
   grasps, is just below the reference CNN's 13,482 training samples. Larger
   datasets were not run.
+* **It does not explain the reference CNN's higher number.** The reference
+  model's 58.4% held-out (n=89, 95% CI 48.0 to 68.1) sits above every point on
+  the curve, including 49.6% at 12,288 grasps, a similar amount of data. Its
+  interval brackets every point, so the ordering is unresolved. The two also
+  differ in batch size (16 against 32), evaluation scenes and n.
 * **The seen-category orientation error is too thin to read.** It rests on 59
   grasps per point (most seen shapes are rotationally symmetric and are filtered
   out) and wanders between 43 and 51 degrees.
@@ -136,10 +142,11 @@ Or the scripts directly: `scripts/run_scaling.py`, `scripts/seed_variance.py`,
 count) and `scripts/plot_scaling.py`. Code: `src/simgrasp/scaling.py`,
 `src/simgrasp/angle_metric.py`, `src/simgrasp/scaling_plot.py`.
 
-The committed curve was produced in two passes: each point was first evaluated
-at 200 episodes per split, then every checkpoint and the control were re-scored
-at 1,500 with `rescore_scaling.py`. The earlier 200-episode numbers are kept
-inside each `point.json` under `eval_previous`. Checkpoints are not committed.
+The five smaller points on the main curve and the control were first evaluated
+at 200 episodes per split, then re-scored at 1,500 with `rescore_scaling.py`;
+the earlier 200-episode numbers are kept inside those `point.json` files under
+`eval_previous`. The largest point (12,288 grasps) and all seed replicates were
+evaluated at 1,500 from the start. Checkpoints are not committed.
 
 ## Files
 

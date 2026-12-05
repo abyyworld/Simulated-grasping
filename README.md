@@ -97,6 +97,7 @@ shape where it does not hold. Dumbbell is its worst category: 4 of 18 trials.
 | scaling curve, success | 1,500 trials per split per point, 6 points | `results/scaling/mujoco/` |
 | scaling curve, angle error | 59 seen and 167 held-out grasps per point | `results/scaling/mujoco/` |
 | seed variance | 3 seeds at each of 3 sizes | `results/scaling/mujoco/seed_variance.json` |
+| angle-offset sweep (capsule 88% to 12%) | not recorded; every value is a multiple of 12.5%, consistent with as few as 8 trials per cell | not committed; [design.md §6](docs/design.md) |
 
 Checkpoints are not committed. Every quoted scaling number is recomputed from the
 result files by `tests/test_scaling.py`.
@@ -158,7 +159,8 @@ different story: mean error against the oracle was 55° on seen categories for
 the first model, worse than the 45° of a random guess. Angle matters: in a sweep
 of the executed grasp away from the oracle, capsule success drops from 88% to
 12% at 90°, while a cylinder stays at 100%, as a symmetric object should
-([design.md §6](docs/design.md)).
+([design.md §6](docs/design.md); a small, uncommitted sweep, so read it as an
+illustration rather than a measurement).
 
 **The likely cause is label density.** Each episode supervises **one** of twelve
 angle bins at **one** pixel, so predicting the angle-averaged success rate is a
@@ -309,4 +311,4 @@ classification is closer to
 executing sampled grasps rather than by human annotation.
 
 The scaling study was first run in a separate repository, `isaac-grasp-scaling`,
-merged here in December 2026 and archived.
+merged here in December 2026 and retired.

@@ -103,18 +103,20 @@ def ablation_section(run_dir: Path, ablation_dir: Path) -> list[str]:
              "supervises one of twelve angle bins at one pixel, so predicting the "
              "angle-marginal success rate is a loss minimum and orientation collapses. "
              "Three runs attack that, each identical to the last but for one change.", "",
-             "| training data | angle error, seen | angle error, held-out |",
+             f"| training data | angle error, seen (n={runs[0].get('n_seen', '?')}) | "
+             f"angle error, held-out (n={runs[0].get('n_heldout', '?')}) |",
              "|---|---|---|"]
     for label, r in zip(labels, runs, strict=False):
         lines.append(f"| {label} | {r['angle_error_deg_seen']:.1f}° | "
                      f"{r['angle_error_deg_heldout']:.1f}° |")
     lines += ["", "Random guessing over a half-turn-symmetric grasp scores **45°**.", "",
               "Executing several grasps at the *same point* at different orientations is "
-              "the change that works: it makes the labels impossible to explain with a "
-              "function of the pixel alone. Seen-category angle error falls from 55° "
-              "(worse than chance) to 35°. It does **not** transfer: held-out shapes stay "
-              "at chance, so the network learned the orientation rule for the shapes it "
-              "saw rather than a general one.", ""]
+              "meant to make the labels impossible to explain with a function of the pixel "
+              "alone. Seen-category angle error falls from 55° to 35°, but each seen mean "
+              "rests on only the n grasps in the header, and the drop did not replicate: "
+              "in the scaling study (docs/scaling.md), networks trained on the same kind "
+              "of three-grasp data scored 43° to 51° on seen shapes over 59 grasps each. "
+              "Held-out shapes stay at chance in every run.", ""]
     return lines
 
 
