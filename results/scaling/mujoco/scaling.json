@@ -1,0 +1,2184 @@
+{
+  "config": {
+    "data": "/home/user/scratch/data/mj18k",
+    "out": "results/scaling/mujoco",
+    "sizes": [
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "epochs": 12,
+    "batch_size": 32,
+    "input_size": 112,
+    "pretrained": false,
+    "train_split": "seen",
+    "workers": 2,
+    "device": null,
+    "seed": 0,
+    "eval_episodes": 1500,
+    "eval_workers": 4,
+    "eval_offset": 1000000,
+    "angle_episodes": 40,
+    "controls": [
+      "heuristic"
+    ],
+    "label": "",
+    "extra": {}
+  },
+  "dataset": {
+    "path": "/home/user/scratch/data/mj18k",
+    "backend": "mujoco",
+    "n_scenes": 6000,
+    "angles_per_scene": 3,
+    "image_size": 224,
+    "stats": {
+      "n": 18000,
+      "successes": 6026,
+      "unstable": 0,
+      "by_category": {
+        "cylinder": {
+          "n": 4494,
+          "positives": 1468,
+          "positive_rate": 0.32665776591010237
+        },
+        "box": {
+          "n": 4440,
+          "positives": 1538,
+          "positive_rate": 0.3463963963963964
+        },
+        "capsule": {
+          "n": 4506,
+          "positives": 1552,
+          "positive_rate": 0.3444296493564137
+        },
+        "sphere": {
+          "n": 4560,
+          "positives": 1468,
+          "positive_rate": 0.3219298245614035
+        }
+      },
+      "by_mode": {
+        "on_object": {
+          "n": 4539,
+          "positives": 1607,
+          "positive_rate": 0.3540427406917823
+        },
+        "off_object": {
+          "n": 2667,
+          "positives": 27,
+          "positive_rate": 0.010123734533183352
+        },
+        "near_oracle": {
+          "n": 8097,
+          "positives": 3704,
+          "positive_rate": 0.4574533777942448
+        },
+        "edge": {
+          "n": 2697,
+          "positives": 688,
+          "positive_rate": 0.25509825732295144
+        }
+      },
+      "positive_rate": 0.3347777777777778
+    }
+  },
+  "controls": {
+    "heuristic": {
+      "eval_previous": {
+        "seen": {
+          "rate": 0.905,
+          "ci95": [
+            0.8563973488560237,
+            0.9383373863501365
+          ],
+          "n": 200,
+          "by_category": {
+            "box": {
+              "n": 60,
+              "successes": 55,
+              "rate": 0.9166666666666666,
+              "ci95": [
+                0.8193083153188752,
+                0.9638800759495141
+              ],
+              "split": "seen"
+            },
+            "cylinder": {
+              "n": 59,
+              "successes": 51,
+              "rate": 0.864406779661017,
+              "ci95": [
+                0.7546010154508226,
+                0.9296590925031444
+              ],
+              "split": "seen"
+            },
+            "capsule": {
+              "n": 43,
+              "successes": 42,
+              "rate": 0.9767441860465116,
+              "ci95": [
+                0.8794073213878312,
+                0.9958830188225801
+              ],
+              "split": "seen"
+            },
+            "sphere": {
+              "n": 38,
+              "successes": 33,
+              "rate": 0.868421052631579,
+              "ci95": [
+                0.7267282994850112,
+                0.9424621712426856
+              ],
+              "split": "seen"
+            }
+          }
+        },
+        "unseen": {
+          "rate": 0.755,
+          "ci95": [
+            0.6909563161285153,
+            0.809432220853141
+          ],
+          "n": 200,
+          "by_category": {
+            "ellipsoid": {
+              "n": 47,
+              "successes": 43,
+              "rate": 0.9148936170212766,
+              "ci95": [
+                0.8006819480497736,
+                0.9664064205302869
+              ],
+              "split": "unseen"
+            },
+            "l_shape": {
+              "n": 48,
+              "successes": 22,
+              "rate": 0.4583333333333333,
+              "ci95": [
+                0.3257502185455351,
+                0.5970916690505266
+              ],
+              "split": "unseen"
+            },
+            "t_shape": {
+              "n": 41,
+              "successes": 32,
+              "rate": 0.7804878048780488,
+              "ci95": [
+                0.6329469790176472,
+                0.8799695984461366
+              ],
+              "split": "unseen"
+            },
+            "mug": {
+              "n": 31,
+              "successes": 28,
+              "rate": 0.9032258064516129,
+              "ci95": [
+                0.7509971000182295,
+                0.966535963905356
+              ],
+              "split": "unseen"
+            },
+            "dumbbell": {
+              "n": 33,
+              "successes": 26,
+              "rate": 0.7878787878787878,
+              "ci95": [
+                0.6224802241287064,
+                0.8932411343356381
+              ],
+              "split": "unseen"
+            }
+          }
+        }
+      },
+      "seen": {
+        "rate": 0.9046666666666666,
+        "ci95": [
+          0.8887539819134073,
+          0.9185118897049865
+        ],
+        "n": 1500,
+        "by_category": {
+          "box": {
+            "n": 381,
+            "successes": 357,
+            "rate": 0.937007874015748,
+            "ci95": [
+              0.9079833010483029,
+              0.9573077693557281
+            ],
+            "split": "seen"
+          },
+          "cylinder": {
+            "n": 396,
+            "successes": 362,
+            "rate": 0.9141414141414141,
+            "ci95": [
+              0.8824150089236189,
+              0.9379098397164425
+            ],
+            "split": "seen"
+          },
+          "capsule": {
+            "n": 369,
+            "successes": 356,
+            "rate": 0.964769647696477,
+            "ci95": [
+              0.9406639672338752,
+              0.9792977537757976
+            ],
+            "split": "seen"
+          },
+          "sphere": {
+            "n": 354,
+            "successes": 282,
+            "rate": 0.7966101694915254,
+            "ci95": [
+              0.7515985685839633,
+              0.8352532675357053
+            ],
+            "split": "seen"
+          }
+        }
+      },
+      "unseen": {
+        "rate": 0.7946666666666666,
+        "ci95": [
+          0.7734837518772579,
+          0.8143441151002215
+        ],
+        "n": 1500,
+        "by_category": {
+          "ellipsoid": {
+            "n": 303,
+            "successes": 272,
+            "rate": 0.8976897689768977,
+            "ci95": [
+              0.8584376591183092,
+              0.926983874337389
+            ],
+            "split": "unseen"
+          },
+          "l_shape": {
+            "n": 317,
+            "successes": 169,
+            "rate": 0.5331230283911672,
+            "ci95": [
+              0.4781334065714661,
+              0.5873194524094142
+            ],
+            "split": "unseen"
+          },
+          "t_shape": {
+            "n": 314,
+            "successes": 259,
+            "rate": 0.8248407643312102,
+            "ci95": [
+              0.7789424644132328,
+              0.8628866731194251
+            ],
+            "split": "unseen"
+          },
+          "mug": {
+            "n": 291,
+            "successes": 277,
+            "rate": 0.9518900343642611,
+            "ci95": [
+              0.9208754773589669,
+              0.97112890736829
+            ],
+            "split": "unseen"
+          },
+          "dumbbell": {
+            "n": 275,
+            "successes": 215,
+            "rate": 0.7818181818181819,
+            "ci95": [
+              0.729302926290307,
+              0.8265682206260785
+            ],
+            "split": "unseen"
+          }
+        }
+      }
+    }
+  },
+  "points": [
+    {
+      "train_scenes": 128,
+      "train_samples": 384,
+      "epochs": 12,
+      "best_val_ap": 0.4819935894713506,
+      "best_epoch": 10,
+      "train_seconds": 447.56292013300003,
+      "point_seconds": 833.8483804340001,
+      "device": "cpu",
+      "seen": {
+        "rate": 0.5773333333333334,
+        "ci95": [
+          0.5521679456414085,
+          0.6021036212576586
+        ],
+        "n": 1500,
+        "by_category": {
+          "box": {
+            "n": 381,
+            "successes": 237,
+            "rate": 0.6220472440944882,
+            "ci95": [
+              0.5723690012994628,
+              0.6692888652097712
+            ],
+            "split": "seen"
+          },
+          "cylinder": {
+            "n": 396,
+            "successes": 231,
+            "rate": 0.5833333333333334,
+            "ci95": [
+              0.5342018299828143,
+              0.6308635359020761
+            ],
+            "split": "seen"
+          },
+          "capsule": {
+            "n": 369,
+            "successes": 167,
+            "rate": 0.45257452574525747,
+            "ci95": [
+              0.4025363820522061,
+              0.503589972946807
+            ],
+            "split": "seen"
+          },
+          "sphere": {
+            "n": 354,
+            "successes": 231,
+            "rate": 0.652542372881356,
+            "ci95": [
+              0.6015413588121716,
+              0.7002681569065152
+            ],
+            "split": "seen"
+          }
+        },
+        "failure_reasons": {
+          "closed_empty": 599,
+          "success": 866,
+          "no_lift": 15,
+          "dropped": 20
+        }
+      },
+      "unseen": {
+        "rate": 0.43533333333333335,
+        "ci95": [
+          0.4104390780843009,
+          0.46055797373285856
+        ],
+        "n": 1500,
+        "by_category": {
+          "ellipsoid": {
+            "n": 303,
+            "successes": 180,
+            "rate": 0.594059405940594,
+            "ci95": [
+              0.5379220370472705,
+              0.6478415621517951
+            ],
+            "split": "unseen"
+          },
+          "l_shape": {
+            "n": 317,
+            "successes": 108,
+            "rate": 0.34069400630914826,
+            "ci95": [
+              0.29070591619216773,
+              0.3944970001378842
+            ],
+            "split": "unseen"
+          },
+          "t_shape": {
+            "n": 314,
+            "successes": 141,
+            "rate": 0.44904458598726116,
+            "ci95": [
+              0.3949738243608686,
+              0.5043470952418517
+            ],
+            "split": "unseen"
+          },
+          "mug": {
+            "n": 291,
+            "successes": 154,
+            "rate": 0.5292096219931272,
+            "ci95": [
+              0.47185211032477964,
+              0.5858059677754613
+            ],
+            "split": "unseen"
+          },
+          "dumbbell": {
+            "n": 275,
+            "successes": 70,
+            "rate": 0.2545454545454545,
+            "ci95": [
+              0.20668599296670861,
+              0.30916816939643943
+            ],
+            "split": "unseen"
+          }
+        },
+        "failure_reasons": {
+          "dropped": 74,
+          "closed_empty": 767,
+          "success": 653,
+          "no_lift": 6
+        }
+      },
+      "generalisation_gap_pp": 14.200000000000001,
+      "angle": {
+        "checkpoint": "/home/user/isaac-grasp-scaling/results/scaling/mujoco/n000128/best.pt",
+        "angle_error_deg": 45.788905300948734,
+        "angle_error_deg_seen": 43.73472269672002,
+        "angle_error_deg_heldout": 46.51463448447865,
+        "bin_spread": 0.41318728830830187,
+        "n_scored": 226,
+        "n_seen": 59,
+        "n_heldout": 167,
+        "n_skipped_indeterminate": 134,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 35.55910134264948,
+          "capsule": 47.61814283990352,
+          "dumbbell": 49.25722853888219,
+          "ellipsoid": 40.27136026446703,
+          "l_shape": 46.14377410645618,
+          "mug": 47.51888842873075,
+          "t_shape": 44.231219852347486
+        },
+        "per_category_bin_spread": {
+          "box": 0.3724580885548341,
+          "capsule": 0.4398123726248741,
+          "dumbbell": 0.42641673497855664,
+          "ellipsoid": 0.4688398241996765,
+          "l_shape": 0.40246566813439133,
+          "mug": 0.3970763012766838,
+          "t_shape": 0.40977254062891005
+        },
+        "episodes_per_category": 40
+      },
+      "angle_low_n": {
+        "checkpoint": "results/scaling/mujoco/n000128/best.pt",
+        "angle_error_deg": 45.93436894282267,
+        "angle_error_deg_seen": 46.861337409214755,
+        "angle_error_deg_heldout": 45.61100784989519,
+        "bin_spread": 0.4155813196095927,
+        "n_scored": 58,
+        "n_seen": 15,
+        "n_heldout": 43,
+        "n_skipped_indeterminate": 32,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 27.798204186049425,
+          "capsule": 56.392904020797424,
+          "dumbbell": 49.17215809730436,
+          "ellipsoid": 41.984411829643605,
+          "l_shape": 44.352646456961516,
+          "mug": 44.35985988058085,
+          "t_shape": 45.64734577080952
+        },
+        "per_category_bin_spread": {
+          "box": 0.3837928771972656,
+          "capsule": 0.45805278718471526,
+          "dumbbell": 0.434928859770298,
+          "ellipsoid": 0.4193953772385915,
+          "l_shape": 0.40940638482570646,
+          "mug": 0.37895590662956236,
+          "t_shape": 0.4113126635551453
+        }
+      },
+      "eval_previous": {
+        "seen": {
+          "rate": 0.585,
+          "ci95": [
+            0.5157378707263818,
+            0.6510583082675037
+          ],
+          "n": 200,
+          "by_category": {
+            "box": {
+              "n": 60,
+              "successes": 41,
+              "rate": 0.6833333333333333,
+              "ci95": [
+                0.5576599505698345,
+                0.7869429415882567
+              ],
+              "split": "seen"
+            },
+            "cylinder": {
+              "n": 59,
+              "successes": 32,
+              "rate": 0.5423728813559322,
+              "ci95": [
+                0.4165761502342809,
+                0.6629889785975757
+              ],
+              "split": "seen"
+            },
+            "capsule": {
+              "n": 43,
+              "successes": 22,
+              "rate": 0.5116279069767442,
+              "ci95": [
+                0.36752063766074083,
+                0.6538279072224399
+              ],
+              "split": "seen"
+            },
+            "sphere": {
+              "n": 38,
+              "successes": 22,
+              "rate": 0.5789473684210527,
+              "ci95": [
+                0.42192070613127325,
+                0.7214772518818047
+              ],
+              "split": "seen"
+            }
+          },
+          "failure_reasons": {
+            "closed_empty": 80,
+            "success": 117,
+            "no_lift": 1,
+            "dropped": 2
+          }
+        },
+        "unseen": {
+          "rate": 0.42,
+          "ci95": [
+            0.3537348235017175,
+            0.48928053744521394
+          ],
+          "n": 200,
+          "by_category": {
+            "ellipsoid": {
+              "n": 47,
+              "successes": 28,
+              "rate": 0.5957446808510638,
+              "ci95": [
+                0.45341868236312644,
+                0.7236017103861182
+              ],
+              "split": "unseen"
+            },
+            "l_shape": {
+              "n": 48,
+              "successes": 15,
+              "rate": 0.3125,
+              "ci95": [
+                0.19945512167731494,
+                0.4533333725049633
+              ],
+              "split": "unseen"
+            },
+            "t_shape": {
+              "n": 41,
+              "successes": 16,
+              "rate": 0.3902439024390244,
+              "ci95": [
+                0.2565593521532712,
+                0.5427341610130745
+              ],
+              "split": "unseen"
+            },
+            "mug": {
+              "n": 31,
+              "successes": 17,
+              "rate": 0.5483870967741935,
+              "ci95": [
+                0.37771879603669134,
+                0.7083851716341388
+              ],
+              "split": "unseen"
+            },
+            "dumbbell": {
+              "n": 33,
+              "successes": 8,
+              "rate": 0.24242424242424243,
+              "ci95": [
+                0.12831561346647294,
+                0.4102494868549029
+              ],
+              "split": "unseen"
+            }
+          },
+          "failure_reasons": {
+            "dropped": 11,
+            "closed_empty": 105,
+            "success": 84
+          }
+        }
+      },
+      "eval_episodes": 1500
+    },
+    {
+      "train_scenes": 256,
+      "train_samples": 768,
+      "epochs": 12,
+      "best_val_ap": 0.6087735384652097,
+      "best_epoch": 11,
+      "train_seconds": 655.303691607,
+      "point_seconds": 1059.6379785989998,
+      "device": "cpu",
+      "seen": {
+        "rate": 0.6953333333333334,
+        "ci95": [
+          0.6715660897800838,
+          0.7181026093701458
+        ],
+        "n": 1500,
+        "by_category": {
+          "box": {
+            "n": 381,
+            "successes": 271,
+            "rate": 0.7112860892388452,
+            "ci95": [
+              0.6638515567357761,
+              0.7545023842103171
+            ],
+            "split": "seen"
+          },
+          "cylinder": {
+            "n": 396,
+            "successes": 303,
+            "rate": 0.7651515151515151,
+            "ci95": [
+              0.7209751404847491,
+              0.8042328418762659
+            ],
+            "split": "seen"
+          },
+          "capsule": {
+            "n": 369,
+            "successes": 191,
+            "rate": 0.5176151761517616,
+            "ci95": [
+              0.4667116046129437,
+              0.5681557492445658
+            ],
+            "split": "seen"
+          },
+          "sphere": {
+            "n": 354,
+            "successes": 278,
+            "rate": 0.7853107344632768,
+            "ci95": [
+              0.7395938412849729,
+              0.8249017344110893
+            ],
+            "split": "seen"
+          }
+        },
+        "failure_reasons": {
+          "closed_empty": 405,
+          "success": 1043,
+          "no_lift": 15,
+          "dropped": 37
+        }
+      },
+      "unseen": {
+        "rate": 0.4846666666666667,
+        "ci95": [
+          0.45944654018599057,
+          0.5099651318943669
+        ],
+        "n": 1500,
+        "by_category": {
+          "ellipsoid": {
+            "n": 303,
+            "successes": 218,
+            "rate": 0.7194719471947195,
+            "ci95": [
+              0.666380875938709,
+              0.767067522192444
+            ],
+            "split": "unseen"
+          },
+          "l_shape": {
+            "n": 317,
+            "successes": 107,
+            "rate": 0.33753943217665616,
+            "ci95": [
+              0.28770493685307436,
+              0.39126437385975094
+            ],
+            "split": "unseen"
+          },
+          "t_shape": {
+            "n": 314,
+            "successes": 132,
+            "rate": 0.42038216560509556,
+            "ci95": [
+              0.36706794994910896,
+              0.47562098693014165
+            ],
+            "split": "unseen"
+          },
+          "mug": {
+            "n": 291,
+            "successes": 200,
+            "rate": 0.6872852233676976,
+            "ci95": [
+              0.6318706636424944,
+              0.7378193665296386
+            ],
+            "split": "unseen"
+          },
+          "dumbbell": {
+            "n": 275,
+            "successes": 70,
+            "rate": 0.2545454545454545,
+            "ci95": [
+              0.20668599296670861,
+              0.30916816939643943
+            ],
+            "split": "unseen"
+          }
+        },
+        "failure_reasons": {
+          "success": 727,
+          "closed_empty": 682,
+          "dropped": 84,
+          "no_lift": 7
+        }
+      },
+      "generalisation_gap_pp": 21.066666666666666,
+      "angle": {
+        "checkpoint": "/home/user/isaac-grasp-scaling/results/scaling/mujoco/n000256/best.pt",
+        "angle_error_deg": 45.85781101198867,
+        "angle_error_deg_seen": 43.249620182688645,
+        "angle_error_deg_heldout": 46.779267652280296,
+        "bin_spread": 0.164914493341889,
+        "n_scored": 226,
+        "n_seen": 59,
+        "n_heldout": 167,
+        "n_skipped_indeterminate": 134,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 38.551622181908904,
+          "capsule": 45.48116923305902,
+          "dumbbell": 50.737071939512056,
+          "ellipsoid": 40.27136026446705,
+          "l_shape": 46.14377410645618,
+          "mug": 47.51888842873075,
+          "t_shape": 43.85621992728953
+        },
+        "per_category_bin_spread": {
+          "box": 0.1658839536340613,
+          "capsule": 0.16346735917031766,
+          "dumbbell": 0.17326760441064834,
+          "ellipsoid": 0.1771530168397086,
+          "l_shape": 0.1611328214406967,
+          "mug": 0.16623713150620462,
+          "t_shape": 0.1578653149306774
+        },
+        "episodes_per_category": 40
+      },
+      "angle_low_n": {
+        "checkpoint": "results/scaling/mujoco/n000256/best.pt",
+        "angle_error_deg": 44.46059404155061,
+        "angle_error_deg_seen": 41.162741124296105,
+        "angle_error_deg_heldout": 45.61100784989519,
+        "bin_spread": 0.16757042166487923,
+        "n_scored": 58,
+        "n_seen": 15,
+        "n_heldout": 43,
+        "n_skipped_indeterminate": 32,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 27.798204186049446,
+          "capsule": 47.84500959341945,
+          "dumbbell": 49.17215809730437,
+          "ellipsoid": 41.984411829643655,
+          "l_shape": 44.35264645696152,
+          "mug": 44.35985988058082,
+          "t_shape": 45.64734577080954
+        },
+        "per_category_bin_spread": {
+          "box": 0.176031494140625,
+          "capsule": 0.15430551916360855,
+          "dumbbell": 0.17746773064136506,
+          "ellipsoid": 0.18124590317408243,
+          "l_shape": 0.17218506932258607,
+          "mug": 0.16275927424430847,
+          "t_shape": 0.16280133426189422
+        }
+      },
+      "eval_previous": {
+        "seen": {
+          "rate": 0.7,
+          "ci95": [
+            0.6332080400667355,
+            0.759253557565936
+          ],
+          "n": 200,
+          "by_category": {
+            "box": {
+              "n": 60,
+              "successes": 44,
+              "rate": 0.7333333333333333,
+              "ci95": [
+                0.6099104639810865,
+                0.8286750351292115
+              ],
+              "split": "seen"
+            },
+            "cylinder": {
+              "n": 59,
+              "successes": 44,
+              "rate": 0.7457627118644068,
+              "ci95": [
+                0.6220361301768266,
+                0.8394416170479418
+              ],
+              "split": "seen"
+            },
+            "capsule": {
+              "n": 43,
+              "successes": 22,
+              "rate": 0.5116279069767442,
+              "ci95": [
+                0.36752063766074083,
+                0.6538279072224399
+              ],
+              "split": "seen"
+            },
+            "sphere": {
+              "n": 38,
+              "successes": 30,
+              "rate": 0.7894736842105263,
+              "ci95": [
+                0.6365391162355784,
+                0.8892533964790407
+              ],
+              "split": "seen"
+            }
+          },
+          "failure_reasons": {
+            "closed_empty": 55,
+            "success": 140,
+            "no_lift": 1,
+            "dropped": 4
+          }
+        },
+        "unseen": {
+          "rate": 0.48,
+          "ci95": [
+            0.4117904407948983,
+            0.5489633994418346
+          ],
+          "n": 200,
+          "by_category": {
+            "ellipsoid": {
+              "n": 47,
+              "successes": 35,
+              "rate": 0.7446808510638298,
+              "ci95": [
+                0.604915508600796,
+                0.8474699395361627
+              ],
+              "split": "unseen"
+            },
+            "l_shape": {
+              "n": 48,
+              "successes": 10,
+              "rate": 0.20833333333333334,
+              "ci95": [
+                0.11730147795889813,
+                0.3425917352135348
+              ],
+              "split": "unseen"
+            },
+            "t_shape": {
+              "n": 41,
+              "successes": 17,
+              "rate": 0.4146341463414634,
+              "ci95": [
+                0.2775633082533015,
+                0.5663316464316339
+              ],
+              "split": "unseen"
+            },
+            "mug": {
+              "n": 31,
+              "successes": 22,
+              "rate": 0.7096774193548387,
+              "ci95": [
+                0.5340734004245933,
+                0.8390437928156713
+              ],
+              "split": "unseen"
+            },
+            "dumbbell": {
+              "n": 33,
+              "successes": 12,
+              "rate": 0.36363636363636365,
+              "ci95": [
+                0.22186966167959873,
+                0.5338412737846591
+              ],
+              "split": "unseen"
+            }
+          },
+          "failure_reasons": {
+            "success": 96,
+            "closed_empty": 92,
+            "dropped": 11,
+            "no_lift": 1
+          }
+        }
+      },
+      "eval_episodes": 1500
+    },
+    {
+      "train_scenes": 512,
+      "train_samples": 1536,
+      "epochs": 12,
+      "best_val_ap": 0.6542285500970527,
+      "best_epoch": 10,
+      "train_seconds": 962.1342503790002,
+      "point_seconds": 1360.0181304999996,
+      "device": "cpu",
+      "seen": {
+        "rate": 0.698,
+        "ci95": [
+          0.6742834448980793,
+          0.7207049634555663
+        ],
+        "n": 1500,
+        "by_category": {
+          "box": {
+            "n": 381,
+            "successes": 258,
+            "rate": 0.6771653543307087,
+            "ci95": [
+              0.6286487890609657,
+              0.7221448881298579
+            ],
+            "split": "seen"
+          },
+          "cylinder": {
+            "n": 396,
+            "successes": 290,
+            "rate": 0.7323232323232324,
+            "ci95": [
+              0.6866358395843177,
+              0.7735463925796193
+            ],
+            "split": "seen"
+          },
+          "capsule": {
+            "n": 369,
+            "successes": 195,
+            "rate": 0.5284552845528455,
+            "ci95": [
+              0.47749024781660565,
+              0.5788339391839865
+            ],
+            "split": "seen"
+          },
+          "sphere": {
+            "n": 354,
+            "successes": 304,
+            "rate": 0.8587570621468926,
+            "ci95": [
+              0.8186154758553581,
+              0.8911957925941458
+            ],
+            "split": "seen"
+          }
+        },
+        "failure_reasons": {
+          "success": 1047,
+          "closed_empty": 405,
+          "dropped": 48
+        }
+      },
+      "unseen": {
+        "rate": 0.44733333333333336,
+        "ci95": [
+          0.42233694430511093,
+          0.47259879892742107
+        ],
+        "n": 1500,
+        "by_category": {
+          "ellipsoid": {
+            "n": 303,
+            "successes": 217,
+            "rate": 0.7161716171617162,
+            "ci95": [
+              0.6629456338959361,
+              0.7639847432106883
+            ],
+            "split": "unseen"
+          },
+          "l_shape": {
+            "n": 317,
+            "successes": 95,
+            "rate": 0.2996845425867508,
+            "ci95": [
+              0.25189659233235445,
+              0.35226945097375056
+            ],
+            "split": "unseen"
+          },
+          "t_shape": {
+            "n": 314,
+            "successes": 90,
+            "rate": 0.28662420382165604,
+            "ci95": [
+              0.23942374314756687,
+              0.3389826076888246
+            ],
+            "split": "unseen"
+          },
+          "mug": {
+            "n": 291,
+            "successes": 196,
+            "rate": 0.6735395189003437,
+            "ci95": [
+              0.6177054409222079,
+              0.7248513760262826
+            ],
+            "split": "unseen"
+          },
+          "dumbbell": {
+            "n": 275,
+            "successes": 73,
+            "rate": 0.26545454545454544,
+            "ci95": [
+              0.21675518724266277,
+              0.3206165679043454
+            ],
+            "split": "unseen"
+          }
+        },
+        "failure_reasons": {
+          "dropped": 74,
+          "closed_empty": 747,
+          "success": 671,
+          "no_lift": 8
+        }
+      },
+      "generalisation_gap_pp": 25.06666666666666,
+      "angle": {
+        "checkpoint": "/home/user/isaac-grasp-scaling/results/scaling/mujoco/n000512/best.pt",
+        "angle_error_deg": 44.202280214937424,
+        "angle_error_deg_seen": 43.092537298610914,
+        "angle_error_deg_heldout": 44.594345077591704,
+        "bin_spread": 0.07632305400561443,
+        "n_scored": 226,
+        "n_seen": 59,
+        "n_heldout": 167,
+        "n_skipped_indeterminate": 134,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 44.31112827216313,
+          "capsule": 42.51370658617361,
+          "dumbbell": 43.54106869715601,
+          "ellipsoid": 34.56520592980436,
+          "l_shape": 44.126549440073745,
+          "mug": 47.1839334736476,
+          "t_shape": 45.28092805035222
+        },
+        "per_category_bin_spread": {
+          "box": 0.07517385639642414,
+          "capsule": 0.07583594769239425,
+          "dumbbell": 0.07694417685270309,
+          "ellipsoid": 0.07752069405147008,
+          "l_shape": 0.07621688172221183,
+          "mug": 0.07619271650910378,
+          "t_shape": 0.07676182910799981
+        },
+        "episodes_per_category": 40
+      },
+      "angle_low_n": {
+        "checkpoint": "results/scaling/mujoco/n000512/best.pt",
+        "angle_error_deg": 45.12657313799235,
+        "angle_error_deg_seen": 44.829571759000444,
+        "angle_error_deg_heldout": 45.23017827019883,
+        "bin_spread": 0.07605184049441896,
+        "n_scored": 58,
+        "n_seen": 15,
+        "n_heldout": 43,
+        "n_skipped_indeterminate": 32,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 41.55445239757084,
+          "capsule": 46.467131439715246,
+          "dumbbell": 44.27772989521802,
+          "ellipsoid": 26.98441027386572,
+          "l_shape": 50.23977307231281,
+          "mug": 52.11670511863507,
+          "t_shape": 39.760235393529385
+        },
+        "per_category_bin_spread": {
+          "box": 0.07767915725708008,
+          "capsule": 0.07683430314064026,
+          "dumbbell": 0.0777296006679535,
+          "ellipsoid": 0.07688546180725098,
+          "l_shape": 0.0742742121219635,
+          "mug": 0.07571852207183838,
+          "t_shape": 0.07463881969451905
+        }
+      },
+      "eval_previous": {
+        "seen": {
+          "rate": 0.705,
+          "ci95": [
+            0.6384115802925058,
+            0.7638615572809827
+          ],
+          "n": 200,
+          "by_category": {
+            "box": {
+              "n": 60,
+              "successes": 38,
+              "rate": 0.6333333333333333,
+              "ci95": [
+                0.5068276736679673,
+                0.7437926115379172
+              ],
+              "split": "seen"
+            },
+            "cylinder": {
+              "n": 59,
+              "successes": 43,
+              "rate": 0.7288135593220338,
+              "ci95": [
+                0.6040199456171089,
+                0.8256317500749166
+              ],
+              "split": "seen"
+            },
+            "capsule": {
+              "n": 43,
+              "successes": 24,
+              "rate": 0.5581395348837209,
+              "ci95": [
+                0.4110735806551171,
+                0.6956691437607867
+              ],
+              "split": "seen"
+            },
+            "sphere": {
+              "n": 38,
+              "successes": 36,
+              "rate": 0.9473684210526315,
+              "ci95": [
+                0.8271423311893115,
+                0.9854460975514631
+              ],
+              "split": "seen"
+            }
+          },
+          "failure_reasons": {
+            "success": 141,
+            "closed_empty": 54,
+            "dropped": 5
+          }
+        },
+        "unseen": {
+          "rate": 0.42,
+          "ci95": [
+            0.3537348235017175,
+            0.48928053744521394
+          ],
+          "n": 200,
+          "by_category": {
+            "ellipsoid": {
+              "n": 47,
+              "successes": 32,
+              "rate": 0.6808510638297872,
+              "ci95": [
+                0.5383238911447854,
+                0.7960479618260101
+              ],
+              "split": "unseen"
+            },
+            "l_shape": {
+              "n": 48,
+              "successes": 9,
+              "rate": 0.1875,
+              "ci95": [
+                0.10191276348200173,
+                0.31940139348846214
+              ],
+              "split": "unseen"
+            },
+            "t_shape": {
+              "n": 41,
+              "successes": 14,
+              "rate": 0.34146341463414637,
+              "ci95": [
+                0.2155861736664346,
+                0.4945044564627312
+              ],
+              "split": "unseen"
+            },
+            "mug": {
+              "n": 31,
+              "successes": 21,
+              "rate": 0.6774193548387096,
+              "ci95": [
+                0.5014068555995079,
+                0.8143076925268695
+              ],
+              "split": "unseen"
+            },
+            "dumbbell": {
+              "n": 33,
+              "successes": 8,
+              "rate": 0.24242424242424243,
+              "ci95": [
+                0.12831561346647294,
+                0.4102494868549029
+              ],
+              "split": "unseen"
+            }
+          },
+          "failure_reasons": {
+            "dropped": 9,
+            "closed_empty": 106,
+            "success": 84,
+            "no_lift": 1
+          }
+        }
+      },
+      "eval_episodes": 1500
+    },
+    {
+      "train_scenes": 1024,
+      "train_samples": 3072,
+      "epochs": 12,
+      "best_val_ap": 0.7261679477729472,
+      "best_epoch": 10,
+      "train_seconds": 1726.9445127870003,
+      "point_seconds": 2112.482753206,
+      "device": "cpu",
+      "seen": {
+        "rate": 0.7793333333333333,
+        "ci95": [
+          0.7576479287146299,
+          0.7995916103432069
+        ],
+        "n": 1500,
+        "by_category": {
+          "box": {
+            "n": 381,
+            "successes": 299,
+            "rate": 0.7847769028871391,
+            "ci95": [
+              0.7407746004991559,
+              0.8230937546890565
+            ],
+            "split": "seen"
+          },
+          "cylinder": {
+            "n": 396,
+            "successes": 338,
+            "rate": 0.8535353535353535,
+            "ci95": [
+              0.8153157359612345,
+              0.8849615738534519
+            ],
+            "split": "seen"
+          },
+          "capsule": {
+            "n": 369,
+            "successes": 239,
+            "rate": 0.6476964769647696,
+            "ci95": [
+              0.5976623678119479,
+              0.6946869837625544
+            ],
+            "split": "seen"
+          },
+          "sphere": {
+            "n": 354,
+            "successes": 293,
+            "rate": 0.827683615819209,
+            "ci95": [
+              0.7848782993253436,
+              0.8634532529592427
+            ],
+            "split": "seen"
+          }
+        },
+        "failure_reasons": {
+          "dropped": 32,
+          "success": 1169,
+          "no_lift": 14,
+          "closed_empty": 285
+        }
+      },
+      "unseen": {
+        "rate": 0.5186666666666667,
+        "ci95": [
+          0.4933654031813306,
+          0.5438725612425823
+        ],
+        "n": 1500,
+        "by_category": {
+          "ellipsoid": {
+            "n": 303,
+            "successes": 220,
+            "rate": 0.7260726072607261,
+            "ci95": [
+              0.6732613059298511,
+              0.773223134250359
+            ],
+            "split": "unseen"
+          },
+          "l_shape": {
+            "n": 317,
+            "successes": 101,
+            "rate": 0.3186119873817035,
+            "ci95": [
+              0.26975299885081544,
+              0.3718146781586497
+            ],
+            "split": "unseen"
+          },
+          "t_shape": {
+            "n": 314,
+            "successes": 148,
+            "rate": 0.4713375796178344,
+            "ci95": [
+              0.41680394468719645,
+              0.5265640725893338
+            ],
+            "split": "unseen"
+          },
+          "mug": {
+            "n": 291,
+            "successes": 251,
+            "rate": 0.8625429553264605,
+            "ci95": [
+              0.8182325175964372,
+              0.8974059811771417
+            ],
+            "split": "unseen"
+          },
+          "dumbbell": {
+            "n": 275,
+            "successes": 58,
+            "rate": 0.2109090909090909,
+            "ci95": [
+              0.166842759803852,
+              0.26294103142385583
+            ],
+            "split": "unseen"
+          }
+        },
+        "failure_reasons": {
+          "closed_empty": 638,
+          "success": 778,
+          "no_lift": 4,
+          "dropped": 80
+        }
+      },
+      "generalisation_gap_pp": 26.06666666666666,
+      "angle": {
+        "checkpoint": "/home/user/isaac-grasp-scaling/results/scaling/mujoco/n001024/best.pt",
+        "angle_error_deg": 44.89274603365187,
+        "angle_error_deg_seen": 48.52609294392704,
+        "angle_error_deg_heldout": 43.6091085024768,
+        "bin_spread": 0.08806060353475334,
+        "n_scored": 226,
+        "n_seen": 59,
+        "n_heldout": 167,
+        "n_skipped_indeterminate": 134,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 56.05140388227844,
+          "capsule": 44.95157024821012,
+          "dumbbell": 41.266061182718985,
+          "ellipsoid": 54.07811932217414,
+          "l_shape": 46.60166504578762,
+          "mug": 41.33829282924529,
+          "t_shape": 43.39833805870826
+        },
+        "per_category_bin_spread": {
+          "box": 0.08779995064986379,
+          "capsule": 0.08501072712242604,
+          "dumbbell": 0.08486318141222,
+          "ellipsoid": 0.08351762805666242,
+          "l_shape": 0.08842987343668937,
+          "mug": 0.09551065638661385,
+          "t_shape": 0.08740741014480591
+        },
+        "episodes_per_category": 40
+      },
+      "angle_low_n": {
+        "checkpoint": "results/scaling/mujoco/n001024/best.pt",
+        "angle_error_deg": 44.38786193773694,
+        "angle_error_deg_seen": 45.823622500928764,
+        "angle_error_deg_heldout": 43.88701522964678,
+        "bin_spread": 0.08868725649241743,
+        "n_scored": 58,
+        "n_seen": 15,
+        "n_heldout": 43,
+        "n_skipped_indeterminate": 32,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 65.20179471351862,
+          "capsule": 36.13453639463382,
+          "dumbbell": 42.0345714144173,
+          "ellipsoid": 53.01558633630312,
+          "l_shape": 45.64735354303851,
+          "mug": 40.77491039994389,
+          "t_shape": 44.3526542291905
+        },
+        "per_category_bin_spread": {
+          "box": 0.08603429794311523,
+          "capsule": 0.08658752143383026,
+          "dumbbell": 0.08499121069908142,
+          "ellipsoid": 0.08482243617375691,
+          "l_shape": 0.08899648189544677,
+          "mug": 0.0990737646818161,
+          "t_shape": 0.08627322912216187
+        }
+      },
+      "eval_previous": {
+        "seen": {
+          "rate": 0.78,
+          "ci95": [
+            0.7176107720803744,
+            0.8318354646053661
+          ],
+          "n": 200,
+          "by_category": {
+            "box": {
+              "n": 60,
+              "successes": 47,
+              "rate": 0.7833333333333333,
+              "ci95": [
+                0.6637973165265748,
+                0.8687707895359299
+              ],
+              "split": "seen"
+            },
+            "cylinder": {
+              "n": 59,
+              "successes": 47,
+              "rate": 0.7966101694915254,
+              "ci95": [
+                0.6773174503671768,
+                0.8796384514558193
+              ],
+              "split": "seen"
+            },
+            "capsule": {
+              "n": 43,
+              "successes": 29,
+              "rate": 0.6744186046511628,
+              "ci95": [
+                0.5251593250655096,
+                0.7950688481822019
+              ],
+              "split": "seen"
+            },
+            "sphere": {
+              "n": 38,
+              "successes": 33,
+              "rate": 0.868421052631579,
+              "ci95": [
+                0.7267282994850112,
+                0.9424621712426856
+              ],
+              "split": "seen"
+            }
+          },
+          "failure_reasons": {
+            "dropped": 3,
+            "success": 156,
+            "no_lift": 2,
+            "closed_empty": 39
+          }
+        },
+        "unseen": {
+          "rate": 0.52,
+          "ci95": [
+            0.4510366005581654,
+            0.5882095592051018
+          ],
+          "n": 200,
+          "by_category": {
+            "ellipsoid": {
+              "n": 47,
+              "successes": 40,
+              "rate": 0.851063829787234,
+              "ci95": [
+                0.7231410342888723,
+                0.925933739125025
+              ],
+              "split": "unseen"
+            },
+            "l_shape": {
+              "n": 48,
+              "successes": 13,
+              "rate": 0.2708333333333333,
+              "ci95": [
+                0.16565803561632889,
+                0.40997234616201117
+              ],
+              "split": "unseen"
+            },
+            "t_shape": {
+              "n": 41,
+              "successes": 17,
+              "rate": 0.4146341463414634,
+              "ci95": [
+                0.2775633082533015,
+                0.5663316464316339
+              ],
+              "split": "unseen"
+            },
+            "mug": {
+              "n": 31,
+              "successes": 27,
+              "rate": 0.8709677419354839,
+              "ci95": [
+                0.7114724304561464,
+                0.9486579883535524
+              ],
+              "split": "unseen"
+            },
+            "dumbbell": {
+              "n": 33,
+              "successes": 7,
+              "rate": 0.21212121212121213,
+              "ci95": [
+                0.1067588656643618,
+                0.3775197758712936
+              ],
+              "split": "unseen"
+            }
+          },
+          "failure_reasons": {
+            "closed_empty": 89,
+            "success": 104,
+            "dropped": 6,
+            "no_lift": 1
+          }
+        }
+      },
+      "eval_episodes": 1500
+    },
+    {
+      "train_scenes": 2048,
+      "train_samples": 6144,
+      "epochs": 12,
+      "best_val_ap": 0.7153205611530425,
+      "best_epoch": 11,
+      "train_seconds": 3272.7341850250004,
+      "point_seconds": 3666.465362801,
+      "device": "cpu",
+      "seen": {
+        "rate": 0.694,
+        "ci95": [
+          0.6702077570974818,
+          0.7168010874510398
+        ],
+        "n": 1500,
+        "by_category": {
+          "box": {
+            "n": 381,
+            "successes": 256,
+            "rate": 0.6719160104986877,
+            "ci95": [
+              0.6232585534799937,
+              0.7171412369792498
+            ],
+            "split": "seen"
+          },
+          "cylinder": {
+            "n": 396,
+            "successes": 266,
+            "rate": 0.6717171717171717,
+            "ci95": [
+              0.6240090162142907,
+              0.7161256771242713
+            ],
+            "split": "seen"
+          },
+          "capsule": {
+            "n": 369,
+            "successes": 244,
+            "rate": 0.6612466124661247,
+            "ci95": [
+              0.6115148789900386,
+              0.7076555140133174
+            ],
+            "split": "seen"
+          },
+          "sphere": {
+            "n": 354,
+            "successes": 275,
+            "rate": 0.7768361581920904,
+            "ci95": [
+              0.7306212317627668,
+              0.8171071486155904
+            ],
+            "split": "seen"
+          }
+        },
+        "failure_reasons": {
+          "closed_empty": 408,
+          "success": 1041,
+          "dropped": 41,
+          "no_lift": 10
+        }
+      },
+      "unseen": {
+        "rate": 0.484,
+        "ci95": [
+          0.4587826301273471,
+          0.5092991146521563
+        ],
+        "n": 1500,
+        "by_category": {
+          "ellipsoid": {
+            "n": 303,
+            "successes": 221,
+            "rate": 0.7293729372937293,
+            "ci95": [
+              0.6767065662651479,
+              0.7762958949395908
+            ],
+            "split": "unseen"
+          },
+          "l_shape": {
+            "n": 317,
+            "successes": 108,
+            "rate": 0.34069400630914826,
+            "ci95": [
+              0.29070591619216773,
+              0.3944970001378842
+            ],
+            "split": "unseen"
+          },
+          "t_shape": {
+            "n": 314,
+            "successes": 155,
+            "rate": 0.49363057324840764,
+            "ci95": [
+              0.43874260062445347,
+              0.5486725143258866
+            ],
+            "split": "unseen"
+          },
+          "mug": {
+            "n": 291,
+            "successes": 174,
+            "rate": 0.5979381443298969,
+            "ci95": [
+              0.5406799815579861,
+              0.6526441626604689
+            ],
+            "split": "unseen"
+          },
+          "dumbbell": {
+            "n": 275,
+            "successes": 68,
+            "rate": 0.24727272727272728,
+            "ci95": [
+              0.19999609463494428,
+              0.3015130058722971
+            ],
+            "split": "unseen"
+          }
+        },
+        "failure_reasons": {
+          "closed_empty": 694,
+          "success": 726,
+          "dropped": 75,
+          "no_lift": 5
+        }
+      },
+      "generalisation_gap_pp": 20.999999999999996,
+      "angle": {
+        "checkpoint": "/home/user/isaac-grasp-scaling/results/scaling/mujoco/n002048/best.pt",
+        "angle_error_deg": 45.80910899964839,
+        "angle_error_deg_seen": 47.84405411003388,
+        "angle_error_deg_heldout": 45.090176295979276,
+        "bin_spread": 0.04561558787801624,
+        "n_scored": 226,
+        "n_seen": 59,
+        "n_heldout": 167,
+        "n_skipped_indeterminate": 134,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 45.688875166924866,
+          "capsule": 48.86776410801066,
+          "dumbbell": 46.08392857738585,
+          "ellipsoid": 55.43479273667178,
+          "l_shape": 45.873451960126374,
+          "mug": 42.46647038874295,
+          "t_shape": 44.12654638054073
+        },
+        "per_category_bin_spread": {
+          "box": 0.04430114281804938,
+          "capsule": 0.04843771457672119,
+          "dumbbell": 0.046651389449834824,
+          "ellipsoid": 0.04346801553453718,
+          "l_shape": 0.046700163185596465,
+          "mug": 0.04434899613261223,
+          "t_shape": 0.042939862608909606
+        },
+        "episodes_per_category": 40
+      },
+      "angle_low_n": {
+        "checkpoint": "results/scaling/mujoco/n002048/best.pt",
+        "angle_error_deg": 45.45007259048111,
+        "angle_error_deg_seen": 49.17043021924315,
+        "angle_error_deg_heldout": 44.15227341765715,
+        "bin_spread": 0.04565061063602053,
+        "n_scored": 58,
+        "n_seen": 15,
+        "n_heldout": 43,
+        "n_skipped_indeterminate": 32,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 48.4455569370965,
+          "capsule": 49.53286686031648,
+          "dumbbell": 45.722266370915065,
+          "ellipsoid": 63.015586614578524,
+          "l_shape": 39.760230661554196,
+          "mug": 35.22784180647919,
+          "t_shape": 50.23976087260371
+        },
+        "per_category_bin_spread": {
+          "box": 0.04316370487213135,
+          "capsule": 0.04980863928794861,
+          "dumbbell": 0.04651201367378235,
+          "ellipsoid": 0.04325761397679647,
+          "l_shape": 0.04746031165122986,
+          "mug": 0.04347805380821228,
+          "t_shape": 0.04295538663864136
+        }
+      },
+      "eval_previous": {
+        "seen": {
+          "rate": 0.72,
+          "ci95": [
+            0.6540756858222899,
+            0.7776320715736488
+          ],
+          "n": 200,
+          "by_category": {
+            "box": {
+              "n": 60,
+              "successes": 44,
+              "rate": 0.7333333333333333,
+              "ci95": [
+                0.6099104639810865,
+                0.8286750351292115
+              ],
+              "split": "seen"
+            },
+            "cylinder": {
+              "n": 59,
+              "successes": 37,
+              "rate": 0.6271186440677966,
+              "ci95": [
+                0.49953356682142136,
+                0.7391618196741485
+              ],
+              "split": "seen"
+            },
+            "capsule": {
+              "n": 43,
+              "successes": 32,
+              "rate": 0.7441860465116279,
+              "ci95": [
+                0.5976131013174515,
+                0.8507063412293445
+              ],
+              "split": "seen"
+            },
+            "sphere": {
+              "n": 38,
+              "successes": 31,
+              "rate": 0.8157894736842105,
+              "ci95": [
+                0.6658083165848865,
+                0.907783515467425
+              ],
+              "split": "seen"
+            }
+          },
+          "failure_reasons": {
+            "closed_empty": 50,
+            "success": 144,
+            "dropped": 6
+          }
+        },
+        "unseen": {
+          "rate": 0.44,
+          "ci95": [
+            0.3729770042058236,
+            0.509284516504375
+          ],
+          "n": 200,
+          "by_category": {
+            "ellipsoid": {
+              "n": 47,
+              "successes": 36,
+              "rate": 0.7659574468085106,
+              "ci95": [
+                0.6277546774315923,
+                0.8639686357607541
+              ],
+              "split": "unseen"
+            },
+            "l_shape": {
+              "n": 48,
+              "successes": 15,
+              "rate": 0.3125,
+              "ci95": [
+                0.19945512167731494,
+                0.4533333725049633
+              ],
+              "split": "unseen"
+            },
+            "t_shape": {
+              "n": 41,
+              "successes": 13,
+              "rate": 0.3170731707317073,
+              "ci95": [
+                0.19564433205311735,
+                0.46984485655745856
+              ],
+              "split": "unseen"
+            },
+            "mug": {
+              "n": 31,
+              "successes": 17,
+              "rate": 0.5483870967741935,
+              "ci95": [
+                0.37771879603669134,
+                0.7083851716341388
+              ],
+              "split": "unseen"
+            },
+            "dumbbell": {
+              "n": 33,
+              "successes": 7,
+              "rate": 0.21212121212121213,
+              "ci95": [
+                0.1067588656643618,
+                0.3775197758712936
+              ],
+              "split": "unseen"
+            }
+          },
+          "failure_reasons": {
+            "closed_empty": 104,
+            "success": 88,
+            "dropped": 7,
+            "no_lift": 1
+          }
+        }
+      },
+      "eval_episodes": 1500
+    },
+    {
+      "train_scenes": 4096,
+      "train_samples": 12288,
+      "epochs": 12,
+      "best_val_ap": 0.7421868020796861,
+      "best_epoch": 8,
+      "train_seconds": 6413.08596425,
+      "point_seconds": 6914.589832700001,
+      "device": "cpu",
+      "seen": {
+        "rate": 0.7693333333333333,
+        "ci95": [
+          0.7473427767305506,
+          0.789947852814476
+        ],
+        "n": 1500,
+        "by_category": {
+          "box": {
+            "n": 381,
+            "successes": 286,
+            "rate": 0.7506561679790026,
+            "ci95": [
+              0.7048566965836668,
+              0.791451394849276
+            ],
+            "split": "seen"
+          },
+          "cylinder": {
+            "n": 396,
+            "successes": 315,
+            "rate": 0.7954545454545454,
+            "ci95": [
+              0.7529761055701581,
+              0.8322556462035441
+            ],
+            "split": "seen"
+          },
+          "capsule": {
+            "n": 369,
+            "successes": 263,
+            "rate": 0.7127371273712737,
+            "ci95": [
+              0.6645627017256795,
+              0.7565276487073193
+            ],
+            "split": "seen"
+          },
+          "sphere": {
+            "n": 354,
+            "successes": 290,
+            "rate": 0.8192090395480226,
+            "ci95": [
+              0.7757605916643227,
+              0.8558037653025587
+            ],
+            "split": "seen"
+          }
+        },
+        "failure_reasons": {
+          "dropped": 32,
+          "success": 1154,
+          "closed_empty": 303,
+          "no_lift": 11
+        }
+      },
+      "unseen": {
+        "rate": 0.496,
+        "ci95": [
+          0.47073987338491236,
+          0.5212805628099634
+        ],
+        "n": 1500,
+        "by_category": {
+          "ellipsoid": {
+            "n": 303,
+            "successes": 230,
+            "rate": 0.759075907590759,
+            "ci95": [
+              0.7078725454572798,
+              0.8037921049682164
+            ],
+            "split": "unseen"
+          },
+          "l_shape": {
+            "n": 317,
+            "successes": 106,
+            "rate": 0.334384858044164,
+            "ci95": [
+              0.2847064959224017,
+              0.38802920917319683
+            ],
+            "split": "unseen"
+          },
+          "t_shape": {
+            "n": 314,
+            "successes": 115,
+            "rate": 0.3662420382165605,
+            "ci95": [
+              0.3148681210238557,
+              0.42084929293328516
+            ],
+            "split": "unseen"
+          },
+          "mug": {
+            "n": 291,
+            "successes": 235,
+            "rate": 0.8075601374570447,
+            "ci95": [
+              0.7583763842430735,
+              0.8487292616359341
+            ],
+            "split": "unseen"
+          },
+          "dumbbell": {
+            "n": 275,
+            "successes": 58,
+            "rate": 0.2109090909090909,
+            "ci95": [
+              0.166842759803852,
+              0.26294103142385583
+            ],
+            "split": "unseen"
+          }
+        },
+        "failure_reasons": {
+          "dropped": 68,
+          "closed_empty": 684,
+          "success": 744,
+          "no_lift": 4
+        }
+      },
+      "generalisation_gap_pp": 27.333333333333332,
+      "angle": {
+        "checkpoint": "results/scaling/mujoco/n004096/best.pt",
+        "angle_error_deg": 44.760367973018944,
+        "angle_error_deg_seen": 50.98564045478034,
+        "angle_error_deg_heldout": 42.56102021000145,
+        "bin_spread": 0.06578383996950841,
+        "n_scored": 226,
+        "n_seen": 59,
+        "n_heldout": 167,
+        "n_skipped_indeterminate": 134,
+        "chance_level_deg": 45.0,
+        "per_category_error_deg": {
+          "box": 54.44089852553591,
+          "capsule": 49.34439287117145,
+          "dumbbell": 39.26292768481621,
+          "ellipsoid": 49.72863866218519,
+          "l_shape": 45.19376318540917,
+          "mug": 39.726813967627166,
+          "t_shape": 44.80624277302108
+        },
+        "per_category_bin_spread": {
+          "box": 0.05997505627180401,
+          "capsule": 0.06423432752490044,
+          "dumbbell": 0.06978804767131805,
+          "ellipsoid": 0.06500744819641113,
+          "l_shape": 0.07061617970466613,
+          "mug": 0.060377462208271025,
+          "t_shape": 0.06679822355508805
+        }
+      }
+    }
+  ],
+  "parity": {
+    "simgrasp_version": "0.1.0",
+    "parity_ok": true,
+    "constants": {
+      "ANGLE_BINS": 12,
+      "APPROACH_HEIGHT": 0.12,
+      "CAMERA_FOVY_DEG": 48.0,
+      "CAMERA_HEIGHT": 0.55,
+      "CAMERA_X": 0.54,
+      "EVAL_EPISODE_OFFSET": 1000000,
+      "GRASP_DEPTH": 0.012,
+      "GRIP_BIAS": 0.005,
+      "HEIGHT_SCALE": 10000.0,
+      "LIFT_DISTANCE": 0.2,
+      "LIFT_SUCCESS_THRESHOLD": 0.08,
+      "MAX_APPROACH_DEPTH": 0.035,
+      "MAX_GRIPPER_WIDTH": 0.08,
+      "MIN_TCP_HEIGHT": 0.011,
+      "PLINTH_HALF": [
+        0.13,
+        0.13,
+        0.2
+      ],
+      "PRESHAPE_CLEARANCE": 0.022,
+      "SAFE_GRASP_WIDTH": 0.068,
+      "SEEN_CATEGORIES": [
+        "box",
+        "cylinder",
+        "capsule",
+        "sphere"
+      ],
+      "SETTLE_TIME": 0.6,
+      "TABLE_HEIGHT": 0.4,
+      "TCP_OFFSET_Z": 0.1034,
+      "UNSEEN_CATEGORIES": [
+        "ellipsoid",
+        "l_shape",
+        "t_shape",
+        "mug",
+        "dumbbell"
+      ],
+      "WORKSPACE_X": [
+        0.4,
+        0.68
+      ],
+      "WORKSPACE_Y": [
+        -0.2,
+        0.2
+      ]
+    },
+    "mismatched": {},
+    "missing": []
+  },
+  "reading": {
+    "trends": {
+      "held_out_success": {
+        "slope_per_doubling_pp": 1.0647619047619055,
+        "slope_stderr_pp": 0.636333032217531,
+        "slope_ci95_pp": [
+          -0.7016985926739605,
+          2.8312224021977714
+        ],
+        "intercept_pp": 35.963820880184514,
+        "residual_sd_pp": 2.6619720580981414,
+        "r_squared": 0.411752459135201,
+        "n_points": 6,
+        "degrees_of_freedom": 4
+      },
+      "seen_success": {
+        "slope_per_doubling_pp": 2.963809523809524,
+        "slope_stderr_pp": 1.2425696924781144,
+        "slope_ci95_pp": [
+          -0.48556394250972135,
+          6.413182990128769
+        ],
+        "intercept_pp": 37.368504791513416,
+        "residual_sd_pp": 5.198041959395887,
+        "r_squared": 0.5871736086634567,
+        "n_points": 6,
+        "degrees_of_freedom": 4
+      },
+      "held_out_angle_error": {
+        "slope_per_doubling_pp": -0.737730914754396,
+        "slope_stderr_pp": 0.23514895703372646,
+        "slope_ci95_pp": [
+          -1.3905044194800205,
+          -0.08495741002877144
+        ],
+        "intercept_pp": 53.035811562809876,
+        "residual_sd_pp": 0.9836986631564889,
+        "r_squared": 0.7110369517337051,
+        "n_points": 6,
+        "degrees_of_freedom": 4
+      }
+    },
+    "measured_range": [
+      384,
+      12288
+    ],
+    "scatter": {
+      "residual_sd_pp": 2.6619720580981414,
+      "evaluation_sd_pp": 1.287628694275251,
+      "training_sd_pp": 2.3298299473940727,
+      "dominant_noise_source": "training",
+      "note": "Evaluation noise is the binomial term for the episode count used. Training noise is what is left after removing it, and covers initialisation, data order and augmentation draws at a fixed dataset size. More evaluation episodes only help while evaluation dominates."
+    },
+    "extrapolation": {
+      "target": "heuristic control, held-out",
+      "target_rate": 0.7946666666666666,
+      "projected_samples": null,
+      "times_the_measured_maximum": null,
+      "note": "No projection. The fitted held-out slope explains 41% of the scatter over 6 points, which is not enough to invert: within this range the trend is not distinguishable from flat. That is a statement about what this arm can resolve, not evidence that the curve is flat."
+    }
+  }
+}

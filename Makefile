@@ -24,7 +24,7 @@ RUN      ?= runs/grasp_cnn
 ABLATION ?= runs/grasp_cnn_norot
 TRIALS   ?= 200
 
-.PHONY: help install assets check baseline dataset train evaluate media report results test lint clean all
+.PHONY: help install assets check baseline dataset train evaluate media report results scaling scaling-seeds scaling-variance scaling-plot test lint clean all
 
 help:
 	@echo "make install    create $(VENV) and install simgrasp (editable)"
@@ -37,6 +37,7 @@ help:
 	@echo "make media      render the README GIF and prediction figure"
 	@echo "make report     regenerate docs/results.md and the README table"
 	@echo "make results    evaluate + figure + report, in one go"
+	@echo "make scaling    scaling study, 6 training-set sizes (hours; see docs/scaling.md)"
 	@echo "make test       run the test suite"
 	@echo ""
 	@echo "Override any of: WORKERS=$(WORKERS) EPISODES=$(EPISODES) DATA=$(DATA) RUN=$(RUN)"
@@ -89,6 +90,31 @@ results:
 	$(PY) scripts/make_media.py --figure --checkpoint $(RUN)/best.pt
 	$(PY) scripts/make_report.py --run $(RUN) --ablation $(ABLATION)
 
+# Scaling study (docs/scaling.md): the same network at six training-set sizes,
+# then two extra training seeds at three of them. Defaults are the committed run.
+SCALE_DATA  ?= data/mj18k
+SCALE_OUT   ?= results/scaling/mujoco
+SIZES       ?= 128 256 512 1024 2048 4096
+SEED_SIZES  ?= 128 512 2048
+SEEDS       ?= 1 2
+
+scaling:
+	$(PY) scripts/run_scaling.py --data $(SCALE_DATA) --out $(SCALE_OUT) --sizes $(SIZES) \
+		--epochs 12 --input-size 112 --eval-episodes 1500
+
+scaling-seeds:
+	@for s in $(SEEDS); do \
+		$(PY) scripts/run_scaling.py --data $(SCALE_DATA) --out $(SCALE_OUT) \
+			--sizes $(SEED_SIZES) --epochs 12 --input-size 112 --eval-episodes 1500 \
+			--train-seed $$s || exit 1; \
+	done
+
+scaling-variance:
+	$(PY) scripts/seed_variance.py --out $(SCALE_OUT)
+
+scaling-plot:
+	$(PY) scripts/plot_scaling.py --result $(SCALE_OUT)/scaling.json --out media/scaling_curve.png
+
 test:
 	$(PY) -m pytest tests/ -q
 
@@ -98,6 +124,7 @@ lint:
 # The whole project, end to end. Hours, not minutes.
 all: install assets check baseline dataset train evaluate media
 
+# Removes generated data and checkpoints only. Committed results and media stay.
 clean:
-	rm -rf $(DATA) $(RUN) results media/*.gif media/*.png
+	rm -rf $(DATA) $(RUN)
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +

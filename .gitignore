@@ -28,6 +28,7 @@ media/*
 !media/.gitkeep
 !media/grasp_demo.gif
 !media/predictions.png
+!media/scaling_curve.png
 /outputs/
 *.npy
 *.npz

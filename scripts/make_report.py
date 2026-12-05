@@ -144,60 +144,57 @@ def training_section(run_dir: Path) -> list[str]:
 
 MARKER = "<!-- RESULTS_TABLE -->"
 
-# The follow-up study re-ran this repository's heuristic baseline, unchanged, on
-# the same held-out scenes at a much larger episode count. Kept here so the
-# headline table carries the precise control next to the underpowered one
-# instead of leaving the correction 200 lines further down the README.
-# Source: github.com/abyyworld/isaac-grasp-scaling, results/scaling/mujoco.
-FOLLOWUP_HEURISTIC = {"rate": 0.795, "n": 1500, "ci95": (0.773, 0.814),
-                      "url": "https://github.com/abyyworld/isaac-grasp-scaling"}
+# The scaling study (docs/scaling.md) re-ran the same unchanged heuristic on the
+# same held-out scenes at 1,500 episodes per split. Its number is read from the
+# committed control file so the headline caption cannot drift from it.
+SCALING_CONTROLS = Path("scaling") / "mujoco" / "controls" / "controls.json"
 
 
 def headline_table(results: Path) -> list[str]:
     """The compact table injected into the README between RESULTS_TABLE markers."""
-    from simgrasp.objects import SEEN_CATEGORIES  # noqa: F401  (kept for symmetry)
-
     names = [("oracle", "Oracle (ground-truth pose)", "upper bound: perfect perception"),
              ("heuristic", "Heuristic (depth centroid + PCA)", "no learning, depth only"),
              ("cnn", "**CNN (ours)**", "one RGB-D image, one forward pass")]
     rows = []
+    n_split = {}
     for key, label, note in names:
         s = load(results / "baseline" / f"{key}.json")
         if not s:
             continue
-        seen = s["by_split"].get("seen", {}).get("rate", float("nan"))
-        unseen = s["by_split"].get("unseen", {}).get("rate", float("nan"))
-        drop = (seen - unseen) * 100
-        rows.append(f"| {label} | {_pct(seen)} | {_pct(unseen)} | {drop:+.1f} pp | {note} |")
+        seen = s["by_split"].get("seen", {})
+        unseen = s["by_split"].get("unseen", {})
+        n_split = {"seen": seen.get("n"), "unseen": unseen.get("n"), "all": s["n"]}
+        drop = (seen.get("rate", float("nan")) - unseen.get("rate", float("nan"))) * 100
+        rows.append(f"| {label} | {_pct(s['success_rate'])} | "
+                    f"{_pct(seen.get('rate', float('nan')))} | "
+                    f"{_pct(unseen.get('rate', float('nan')))} | {drop:+.1f} pp | {note} |")
     if not rows:
         return []
-    n = load(results / "baseline" / "oracle.json")["n"]
-    caption = ["", f"*n = {n} trials, identical scenes for every policy.*"]
+    header = [f"| policy | all (n={n_split['all']}) | seen (n={n_split['seen']}) | "
+              f"held-out (n={n_split['unseen']}) | drop | |",
+              "|---|---|---|---|---|---|"]
+    caption = ["", f"*One run of {n_split['all']} trials on identical scenes for every "
+                   "policy, split by category afterwards.*"]
 
     # The held-out column is the one every conclusion here rests on, and it is
-    # the thin one: the run covered all categories and was split afterwards, so
-    # it carries a fraction of those trials. Saying so under the table is the
-    # difference between a number and a number you can act on.
+    # the thin one. Saying so under the table is the difference between a number
+    # and a number you can act on.
     heuristic = load(results / "baseline" / "heuristic.json")
     split = (heuristic or {}).get("by_split", {}).get("unseen")
-    if split:
+    controls = load(results / SCALING_CONTROLS)
+    precise = (controls or {}).get("heuristic", {}).get("unseen")
+    if split and precise:
         lo, hi = split["ci95"]
-        f = FOLLOWUP_HEURISTIC
+        plo, phi = precise["ci95"]
         caption += ["", (
-            f"*The held-out column is thin. It rests on {split['n']} of those {n} "
-            f"trials, because the run covered every category and was split "
-            f"afterwards, so the heuristic's {_pct(split['rate'])} carries a 95% "
-            f"interval of {_pct(lo)} to {_pct(hi)}, about "
-            f"{100 * (hi - lo):.0f} points wide. "
-            f"[isaac-grasp-scaling]({f['url']}) re-ran this same unchanged "
-            f"heuristic on {f['n']:,} held-out trials and measured "
-            f"**{_pct(f['rate'])}** (95% CI {_pct(f['ci95'][0])} to "
-            f"{_pct(f['ci95'][1])}). The two agree, but they are not the same "
-            f"number, and the precise one is the bar a learned policy has to "
-            f"clear.*")]
+            f"*The held-out column is thin: the heuristic's {_pct(split['rate'])} on "
+            f"{split['n']} trials has a 95% interval of {_pct(lo)} to {_pct(hi)}. "
+            f"Re-run unchanged on {precise['n']:,} held-out scenes in the "
+            f"[scaling study](docs/scaling.md) it scores **{_pct(precise['rate'])}** "
+            f"(95% CI {_pct(plo)} to {_pct(phi)}). That is the bar a learned policy "
+            f"has to clear.*")]
 
-    return (["| policy | seen categories | held-out categories | drop | |",
-             "|---|---|---|---|---|"] + rows + caption)
+    return header + rows + caption
 
 
 def update_readme(readme: Path, table: list[str]) -> bool:
