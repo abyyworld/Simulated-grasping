@@ -2,9 +2,9 @@
 
 I trained a network to make a simulated robot arm pick up objects from one camera picture, and a simple hand-written depth rule beats it.
 
-![What the trained network sees. Green lines are grasps that lifted the object, red lines failed](media/predictions.png)
+[![The trained network and the simple rule pick up the same eight objects side by side. The network gets three, the rule seven](media/ai_vs_rule.webp)](media/ai_vs_rule.mp4)
 
-In columns two and four it aims at the end of a dumbbell, not the bar, and closes on nothing.
+[Watch it with sound](media/ai_vs_rule.mp4). It replays the saved grasps in the simulator, 2.6 times faster, on the first eight new shapes, none left out. The clip stops each win at the moment it is scored, and some would slip out soon after ([more below](#what-is-real-and-what-isnt)).
 
 ## What I found
 
@@ -27,6 +27,10 @@ In columns two and four it aims at the end of a dumbbell, not the bar, and close
 - It trains on simple shapes. "Held-out" means new ones: ellipsoids, L and T shapes, mugs and dumbbells.
 - On new shapes it turns the gripper no better than a random guess.
 - A [scaling study](docs/scaling.md) with 32 times more data did not fix it: success stayed consistent with flat, 43.5% to 51.9%. That does not prove more data cannot help, and the model above still beat every point on that curve.
+
+![What the trained network sees. Green lines are grasps that lifted the object, red lines failed](media/predictions.png)
+
+What the network sees. In columns two and four it aims at the end of a dumbbell, not the bar, and closes on nothing.
 
 ## How it works
 
@@ -54,7 +58,7 @@ Dataset (about 2.5 GB), training and evaluation were **not tested** this time. T
 
 - **All of it is simulated**, in MuJoCo with a Franka Panda model. No real robot.
 - One object at a time on a clean table, a depth camera with no noise, grasps from above only. Real success would likely be lower.
-- The clip below was made with the **oracle, not the trained network**, and shows only successful grasps.
+- The second clip, below, was made with the **oracle, not the trained network**, and shows only successful grasps.
 - The headline table is one run, and 89 tries on new shapes is a small number.
 - A success means the object is 8 cm up, 0.4 s after the lift. Not every grasp lasts: replaying the saved grasps and waiting one more second, the network still held 32 of 89 new shapes and the rule 46 of 89. The rule still wins. The rest mostly slid out of the fingers, usually ellipsoids and dumbbells ([script](scripts/hold_check.py), [results](results/hold_check.csv)).
 - Using touch to set grip force is only a plan.

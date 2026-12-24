@@ -28,6 +28,8 @@ media/*
 !media/.gitkeep
 !media/grasp_demo.gif
 !media/predictions.png
+!media/ai_vs_rule.webp
+!media/ai_vs_rule.mp4
 !media/scaling_curve.png
 /outputs/
 *.npy
