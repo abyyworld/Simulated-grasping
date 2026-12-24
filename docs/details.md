@@ -80,11 +80,26 @@ to a real robot.
   <img src="../media/predictions.png" alt="Predicted grasp quality maps with executed grasps overlaid" width="820">
 </p>
 
-The rightmost pair of columns is the clearest single picture of what the network
+Columns two and four are the clearest single picture of what the network
 got wrong: on a dumbbell it puts both quality peaks on the **end balls** rather
 than the shaft between them, and closes on empty air. It learned "grasp compact
 blobs" from boxes, cylinders, capsules and spheres, and applied that prior to a
 shape where it does not hold. Dumbbell is its worst category: 4 of 18 trials.
+
+### Do the grasps last?
+
+A trial is scored 0.4 s after the lift. `scripts/hold_check.py` replays the saved
+held-out grasps, scores them again, then waits one more second:
+
+| policy | saved successes | replayed | still 8 cm up a second later |
+|---|---|---|---|
+| CNN | 52 of 89 | 46 of 89 | 32 of 89 |
+| Heuristic | 67 of 89 | 67 of 89 | 46 of 89 |
+
+So the ranking holds, but about a third of the successes on new shapes are slow
+slips and not firm grasps. The replay used MuJoCo 3.17.0. Six single grasps
+per policy flipped against the saved files, because borderline ones change with
+the simulator version.
 
 ### What each number rests on
 

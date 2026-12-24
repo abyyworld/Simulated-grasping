@@ -56,6 +56,7 @@ Dataset (about 2.5 GB), training and evaluation were **not tested** this time. T
 - One object at a time on a clean table, a depth camera with no noise, grasps from above only. Real success would likely be lower.
 - The clip below was made with the **oracle, not the trained network**, and shows only successful grasps.
 - The headline table is one run, and 89 tries on new shapes is a small number.
+- A success means the object is 8 cm up, 0.4 s after the lift. Not every grasp lasts: replaying the saved grasps and waiting one more second, the network still held 32 of 89 new shapes and the rule 46 of 89. The rule still wins. The rest mostly slid out of the fingers, usually ellipsoids and dumbbells ([script](scripts/hold_check.py), [results](results/hold_check.csv)).
 - Using touch to set grip force is only a plan.
 
 ![The oracle picking up objects. This is not the trained network](media/grasp_demo.gif)
